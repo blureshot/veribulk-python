@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veribulk"
+version = "0.1.0"
+description = "Python SDK and CLI for the VeriBulk email verification API: single checks, bulk jobs, catch-all detection and signed webhooks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "VeriBulk", email = "support@veribulk.com" }]
+keywords = [
+  "email verification", "email validation", "bulk email verifier", "catch-all",
+  "email list cleaning", "disposable email", "mx lookup", "veribulk", "sdk", "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Communications :: Email",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://veribulk.com/?utm_source=pypi&utm_medium=sdk&utm_campaign=veribulk_python"
+Documentation = "https://veribulk.com/api-docs/?utm_source=pypi&utm_medium=sdk&utm_campaign=veribulk_python"
+Pricing = "https://veribulk.com/pricing/?utm_source=pypi&utm_medium=sdk&utm_campaign=veribulk_python"
+Repository = "https://github.com/blureshot/veribulk-python"
+Issues = "https://github.com/blureshot/veribulk-python/issues"
+
+[project.scripts]
+veribulk = "veribulk.cli:main"
+
+[tool.setuptools.package-data]
+veribulk = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["UP006", "UP007", "UP035", "UP037", "UP045"]
